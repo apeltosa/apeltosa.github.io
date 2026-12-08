@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Feathergram</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #1c1f24;
+      --muted: #5a6270;
+      --border: #dfe3e8;
+      --accent: #1455b4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121417;
+        --fg: #e8ecf1;
+        --muted: #a0a8b4;
+        --border: #2a2f37;
+        --accent: #6ec3f5;
+      }
+    }
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem 3.5rem;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.25rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0;
+      margin-bottom: 1.75rem;
+    }
+    ul {
+      padding-left: 1.25rem;
+    }
+    li + li {
+      margin-top: 0.4rem;
+    }
+    a {
+      color: var(--accent);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy for Feathergram</h1>
+    <p class="meta">
+      App: <strong>Feathergram</strong> (<code>fi.weatherwidget</code>) &middot;
+      Developer: <strong>Antti Peltosaari</strong> &middot;
+      Effective date: December 8, 2026
+    </p>
+
+    <p>
+      Feathergram is a minimalist Android weather widget and companion app developed by
+      Antti Peltosaari. This Privacy Policy explains what information the app accesses,
+      how that information is used, and how you control it.
+    </p>
+
+    <h2>1. Summary</h2>
+    <ul>
+      <li>Feathergram accesses only <strong>approximate (coarse) location</strong> to fetch local 5-day weather forecasts. It never requests precise GPS location (<code>ACCESS_FINE_LOCATION</code>).</li>
+      <li>The developer does not operate backend servers, user accounts, advertising networks, analytics, or tracking SDKs.</li>
+      <li>Cached forecast data and display preferences are stored only in private storage on your device.</li>
+    </ul>
+
+    <h2>2. Location Data (Foreground and Background)</h2>
+    <p>
+      Feathergram requests Android's approximate location permission
+      (<code>ACCESS_COARSE_LOCATION</code>) and background location permission
+      (<code>ACCESS_BACKGROUND_LOCATION</code>):
+    </p>
+    <ul>
+      <li><strong>Why location is used:</strong> To determine your approximate area so the app can download a local 5-day temperature, precipitation, and wind forecast for your current location.</li>
+      <li><strong>Why background location is used:</strong> Home-screen widgets update automatically even when the companion app is not open. Background approximate location lets scheduled periodic refreshes update your widget while the app is closed.</li>
+      <li><strong>What is not collected:</strong> Feathergram never requests precise GPS coordinates, does not collect location history, and does not sell or use location data for advertising or profiling.</li>
+    </ul>
+
+    <h2>3. Third-Party Services and Data Sharing</h2>
+    <p>
+      When Feathergram refreshes a forecast, your approximate coordinates are checked locally
+      on your device against a bundled Finland boundary dataset and then transmitted directly
+      over HTTPS solely to retrieve weather and city information:
+    </p>
+    <ul>
+      <li>
+        <strong>Finnish Meteorological Institute (FMI):</strong> For approximate coordinates inside Finland,
+        requests are sent to FMI Open Data WFS (<code>opendata.fmi.fi</code>).
+        See <a href="https://en.ilmatieteenlaitos.fi/open-data-licence">FMI Open Data Terms</a>.
+      </li>
+      <li>
+        <strong>Norwegian Meteorological Institute (MET Norway):</strong> For approximate coordinates outside Finland,
+        coordinates (rounded to 4 decimal places) are sent to MET Norway Locationforecast 2.0
+        (<code>api.met.no</code>) along with a technical <code>User-Agent</code> header identifying the app.
+        See <a href="https://www.met.no/en/About-us/privacy">MET Norway Privacy Policy</a>.
+      </li>
+      <li>
+        <strong>Android Platform Geocoder:</strong> Approximate coordinates may be passed to the device's
+        Android platform <code>Geocoder</code> service to resolve a city-level name displayed in the
+        companion app's status section.
+      </li>
+    </ul>
+    <p>
+      No other personal data is transmitted from the app, and no data is sent to the developer.
+    </p>
+
+    <h2>4. On-Device Storage and Retention</h2>
+    <ul>
+      <li><strong>What is stored locally:</strong> The latest fetched 5-day forecast snapshot (including its query coordinates and resolved city name) and your widget display preferences (units, bands, shadow style) are stored in the app's private DataStore files on your device.</li>
+      <li><strong>Backups:</strong> Android cloud/device backup of app data is disabled (<code>android:allowBackup="false"</code>).</li>
+      <li><strong>Retention:</strong> Data remains only on your device until replaced by a newer forecast refresh, cleared by you, or deleted when you uninstall the app.</li>
+    </ul>
+
+    <h2>5. Your Controls and Data Deletion</h2>
+    <ul>
+      <li>You can deny, restrict to foreground-only, or revoke location permissions at any time in Android's <strong>Settings &rarr; Apps &rarr; Feathergram &rarr; Permissions</strong>. If permissions are revoked, the widget stops fetching new locations and forecasts.</li>
+      <li>You can delete all locally cached forecast data and preferences at any time via Android's <strong>Clear storage</strong> option or by uninstalling Feathergram.</li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      Feathergram does not knowingly collect personal information from children or create user
+      profiles for any age group.
+    </p>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>
+      If Feathergram's data handling changes in a future update, this Privacy Policy will be
+      updated and its effective date revised before those changes take effect.
+    </p>
+
+    <h2>8. Contact</h2>
+    <p>
+      If you have questions about this Privacy Policy or Feathergram's privacy practices, contact:
+      <br />
+      <strong>Antti Peltosaari</strong> &mdash;
+      <a href="mailto:antti.peltosaari@gmail.com">antti.peltosaari@gmail.com</a>
+    </p>
+  </main>
+</body>
+</html>
